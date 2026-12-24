@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#090d16" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -33,56 +33,76 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      padding: 14px 14px 36px;
-      line-height: 1.4;
+      min-height: 100dvh;
+      padding: max(8px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom));
+      line-height: 1.3;
     }
 
     .container {
-      max-width: 480px;
+      width: 100%;
+      max-width: 420px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 8px;
     }
 
     /* Killzone Live Bar */
     .kz-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
+      border-radius: 12px;
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .kz-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      min-width: 0;
     }
 
     .kz-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 12px;
+      gap: 5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 8px;
       border-radius: 999px;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    #kzNext {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
     }
 
     .kz-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
+      flex-shrink: 0;
     }
 
     .kz-active { background: var(--green-bg); color: var(--green); }
@@ -94,45 +114,57 @@
 
     .kz-clocks {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 6px;
     }
 
     .clock-box {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 10px;
+      border-radius: 8px;
+      padding: 5px 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
+      gap: 4px;
+      font-size: 11px;
+      min-width: 0;
     }
 
-    .clock-label { color: var(--muted); font-weight: 600; }
-    .clock-val { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--text); }
+    .clock-label {
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .clock-val {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
 
     /* Header */
     .header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 2px 2px 0;
+      padding: 0 2px;
     }
 
     .header h1 {
-      font-size: 18px;
+      font-size: 15px;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
 
     .header span {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
       color: var(--muted);
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 6px;
     }
 
@@ -140,20 +172,20 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 12px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
     }
 
     /* Segmented Toggle */
     .toggle-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 9px;
       padding: 3px;
       gap: 4px;
     }
@@ -162,11 +194,14 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 9px 6px;
-      border-radius: 8px;
+      padding: 7px 4px;
+      border-radius: 7px;
       cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       transition: all 0.15s ease;
     }
 
@@ -178,19 +213,20 @@
     /* Asset Pills */
     .preset-row {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
     }
 
     .preset-btn {
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 8px 4px;
-      border-radius: 8px;
+      padding: 6px 2px;
+      border-radius: 7px;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.15s ease;
     }
 
@@ -203,34 +239,40 @@
     /* Inputs */
     .grid-2 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 3px;
+      min-width: 0;
     }
 
     .field label {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
+      gap: 4px;
+      white-space: nowrap;
+      min-width: 0;
     }
 
     .field input {
       width: 100%;
+      min-width: 0;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 12px;
+      border-radius: 8px;
+      padding: 8px 10px;
       color: var(--text);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       outline: none;
@@ -246,42 +288,46 @@
     }
 
     .helper-inline {
-      font-size: 11px;
+      font-size: 10px;
       color: var(--muted);
       font-weight: 500;
       text-transform: none;
       letter-spacing: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     /* Output Card */
     .output-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 14px;
+      border-radius: 12px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
     }
 
     .lot-hero {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: 10px;
+      padding: 8px 10px;
       text-align: center;
     }
 
     .lot-label {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--muted);
     }
 
     .lot-value {
-      font-size: 40px;
+      font-size: 32px;
+      line-height: 1.1;
       font-weight: 900;
       letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
@@ -290,43 +336,47 @@
     }
 
     .lot-sub {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
     }
 
     .stats-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
     }
 
     .stat-box {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border-radius: 8px;
+      padding: 7px 9px;
+      min-width: 0;
     }
 
     .stat-title {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
     }
 
     .stat-num {
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       margin-top: 2px;
     }
 
     .stat-sub {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 1px;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .loss-text { color: var(--red); }
@@ -338,16 +388,16 @@
       align-items: center;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 13px;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
       font-weight: 700;
     }
 
     .alert-box {
-      border-radius: 10px;
-      padding: 11px 12px;
-      font-size: 13px;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
       font-weight: 600;
       display: none;
     }
@@ -374,10 +424,10 @@
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 10px;
-      border-radius: 10px;
+      padding: 9px;
+      border-radius: 9px;
       cursor: pointer;
     }
 
@@ -392,11 +442,21 @@
       background: var(--text);
       color: var(--bg);
       border: none;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
-      padding: 11px;
-      border-radius: 10px;
+      padding: 9px;
+      border-radius: 9px;
       cursor: pointer;
+    }
+
+    @media (min-width: 400px) and (min-height: 780px) {
+      body {
+        padding: max(12px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
+      }
+      .container { gap: 10px; }
+      .card, .output-card { padding: 12px; gap: 10px; }
+      .field input { padding: 10px 11px; font-size: 16px; }
+      .lot-value { font-size: 36px; }
     }
   </style>
 </head>
@@ -409,15 +469,15 @@
           <span class="kz-dot"></span>
           <span id="kzStatus">Checking Session...</span>
         </div>
-        <span id="kzNext" style="font-size:11px;color:var(--muted);font-weight:600;"></span>
+        <span id="kzNext"></span>
       </div>
       <div class="kz-clocks">
         <div class="clock-box">
-          <span class="clock-label">NY Time</span>
+          <span class="clock-label">NY</span>
           <span id="nyClock" class="clock-val">--:--</span>
         </div>
         <div class="clock-box">
-          <span class="clock-label">Nigeria (WAT)</span>
+          <span class="clock-label">WAT (NG)</span>
           <span id="watClock" class="clock-val">--:--</span>
         </div>
       </div>
